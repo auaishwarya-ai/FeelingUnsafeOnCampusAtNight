@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Student Dashboard - Campus Safety</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}" />
+</head>
+<body data-page="student">
+  <!-- Top bar -->
+  <nav class="navbar">
+    <div class="brand">Campus<span>Safety</span></div>
+    <div class="nav-right">
+      <span class="user">👤 {{ name }}</span>
+      <a class="btn-logout" href="{{ url_for('logout') }}">Logout</a>
+    </div>
+  </nav>
+
+  <div class="container">
+    <h1 class="page-title">Student Dashboard</h1>
+    <p class="page-sub">If you feel unsafe, select your location and press SOS.</p>
+
+    <div class="grid">
+      <!-- LEFT: SOS + location -->
+      <div>
+        <div class="card sos-card">
+          <h2><span class="emoji">🚨</span>Emergency SOS</h2>
+          <button id="sos-btn" class="sos-button">
+            SOS
+            <small>TAP TO ALERT</small>
+          </button>
+          <p id="selected-location" class="sos-hint">No location selected yet</p>
+          <p class="sos-hint">This instantly notifies the campus security desk.</p>
+        </div>
+
+        <div class="card">
+          <h2><span class="emoji">📍</span>Select Your Campus Location</h2>
+          <div class="map-box">
+            {% for loc in locations %}
+            <div class="map-point" data-name="{{ loc.name }}">{{ loc.name }}</div>
+            {% endfor %}
+          </div>
+          <p class="map-note">
+            Note: These are simulated campus locations, not real GPS tracking.
+          </p>
+        </div>
+      </div>
+
+      <!-- RIGHT: contacts + safety tips -->
+      <div>
+        <div class="card">
+          <h2><span class="emoji">📞</span>Emergency Contacts</h2>
+          {% for c in contacts %}
+          <div class="contact">
+            <span>{{ c.name }}</span>
+            <a href="tel:{{ c.phone }}">{{ c.phone }}</a>
+          </div>
+          {% endfor %}
+          <div class="contact">
+            <span>Police Helpline</span>
+            <a href="tel:100">100</a>
+          </div>
+          <div class="contact">
+            <span>Women Helpline</span>
+            <a href="tel:1091">1091</a>
+          </div>
+        </div>
+
+        <div class="card">
+          <h2><span class="emoji">🛡️</span>Safety Instructions</h2>
+          <ul class="tips">
+            <li>Stay in well-lit areas and avoid dark shortcuts.</li>
+            <li>Walk confidently and stay aware of your surroundings.</li>
+            <li>Keep your phone charged and easy to reach.</li>
+            <li>Share your route with a friend when walking alone.</li>
+            <li>Press SOS immediately if you feel threatened.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <!-- Alert history -->
+    <div class="card">
+      <h2><span class="emoji">🕑</span>My Emergency Alert History</h2>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr><th>Date &amp; Time</th><th>Location</th><th>Status</th><th>Action</th></tr>
+          </thead>
+          <tbody id="my-alerts-body">
+            <tr><td colspan="4" class="empty">Loading…</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>

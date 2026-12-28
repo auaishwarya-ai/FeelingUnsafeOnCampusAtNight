@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Security Dashboard - Campus Safety</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}" />
+</head>
+<body data-page="security">
+  <!-- Top bar -->
+  <nav class="navbar">
+    <div class="brand">Campus<span>Safety</span> · Security</div>
+    <div class="nav-right">
+      <span class="user">🛡️ {{ name }}</span>
+      <a class="btn-logout" href="{{ url_for('logout') }}">Logout</a>
+    </div>
+  </nav>
+
+  <div class="container">
+    <h1 class="page-title">Security Control Dashboard</h1>
+    <p class="page-sub">Incoming SOS alerts refresh automatically every 5 seconds.</p>
+
+    <!-- Counters -->
+    <div class="stats">
+      <div class="stat active">
+        <div class="num" id="stat-active">0</div>
+        <div class="lbl">Active</div>
+      </div>
+      <div class="stat ack">
+        <div class="num" id="stat-ack">0</div>
+        <div class="lbl">Acknowledged</div>
+      </div>
+      <div class="stat resolved">
+        <div class="num" id="stat-resolved">0</div>
+        <div class="lbl">Resolved</div>
+      </div>
+      <div class="stat total">
+        <div class="num" id="stat-total">0</div>
+        <div class="lbl">Total</div>
+      </div>
+    </div>
+
+    <!-- Alerts table -->
+    <div class="card">
+      <h2><span class="emoji">📨</span>Emergency Alerts</h2>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>ID</th>
+              <th>Student</th>
+              <th>Location</th>
+              <th>Date &amp; Time</th>
+              <th>Status</th>
+              <th>Actions</th>
+            </tr>
+          </thead>
+          <tbody id="alerts-body">
+            <tr><td colspan="6" class="empty">Loading…</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>
